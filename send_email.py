@@ -9,9 +9,11 @@ def send_email():
     ist_timezone = pytz.timezone('Asia/Kolkata')
     now_ist = datetime.now(ist_timezone)
     
-    # Format time nicely, e.g., "05:00 AM" or "02:00 PM"
-    current_time_str = now_ist.strftime("%I:%00 %p") 
+  # Use %M for actual minutes (e.g., "05:30 AM")
+    current_time_str = now_ist.strftime("%I:%M %p") 
 
+# OR if you strictly want it to say "05:00 AM" regardless of exact minutes:
+# current_time_str = now_ist.strftime("%I:00 %p")
     # 2. Build your 5-sentence dynamic message body
     body = (
         f"Hi, it's {current_time_str} o'clock.\n"
